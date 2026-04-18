@@ -1,0 +1,8 @@
+.nuxt/
+.output/
+dist/
+coverage/
+node_modules/
+app/shared/api/gql/generated/
+pnpm-lock.yaml
+CHANGELOG.md

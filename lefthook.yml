@@ -1,0 +1,22 @@
+pre-commit:
+  parallel: true
+  commands:
+    eslint:
+      glob: '*.{ts,tsx,vue,js,mjs,cjs,graphql}'
+      run: pnpm exec eslint --fix {staged_files}
+      stage_fixed: true
+    prettier:
+      glob: '*.{ts,tsx,vue,js,mjs,cjs,json,md,yml,yaml,graphql}'
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
+    typecheck:
+      glob: '*.{ts,tsx,vue}'
+      run: pnpm run typecheck
+    fsd:
+      glob: 'app/**/*'
+      run: pnpm run fsd
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
