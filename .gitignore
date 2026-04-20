@@ -22,6 +22,12 @@ logs
 # Lint caches
 .eslintcache
 
+# Test artifacts
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+
 # Local env files
 .env
 .env.*
