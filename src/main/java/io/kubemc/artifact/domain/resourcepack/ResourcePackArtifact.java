@@ -1,0 +1,40 @@
+package io.kubemc.artifact.domain.resourcepack;
+
+public class ResourcePackArtifact {
+    private String id;
+    private String name;
+    private String version;
+    private String downloadUrl;
+    private String sha256;
+
+    public ResourcePackArtifact() {
+    }
+
+    public ResourcePackArtifact(String id, String name, String version, String downloadUrl, String sha256) {
+        this.id = id;
+        this.name = name;
+        this.version = version;
+        this.downloadUrl = downloadUrl;
+        this.sha256 = sha256;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getVersion() {
+        return version;
+    }
+
+    public String getDownloadUrl() {
+        return downloadUrl;
+    }
+
+    public String getSha256() {
+        return sha256;
+    }
+}
