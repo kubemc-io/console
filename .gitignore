@@ -32,3 +32,6 @@ playwright/.cache/
 .env
 .env.*
 !.env.example
+
+# Local dev scratch (Claude Code worktrees, etc.)
+.dev/

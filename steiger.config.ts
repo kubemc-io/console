@@ -29,6 +29,9 @@ const steigerConfig = defineConfig([
       'coverage/**',
       'node_modules/**',
       'app/shared/api/gql/generated/**',
+      // Assets (CSS/fonts/images) are loaded via nuxt.config.ts `css` or direct
+      // URL references, never imported as a module — no public API applies.
+      'app/shared/assets/**',
     ],
   },
 ])

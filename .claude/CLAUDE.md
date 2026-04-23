@@ -82,13 +82,12 @@ kubemc-console-frontend/
 └── app/                                          ← Nuxt source + FSD
     ├── app.vue, error.vue
     ├── layouts/, middleware/, plugins/           ← FSD app layer
-    ├── assets/
     ├── pages/                                    ← FSD pages
     ├── widgets/                                  ← FSD widgets
     ├── features/                                 ← FSD features
     ├── entities/                                 ← FSD entities (incl. session)
     └── shared/
-        ├── ui/, lib/, config/, stores/
+        ├── ui/, lib/, config/, stores/, assets/
         └── api/
             ├── client/{createUrqlClient.ts, exchanges/}
             └── gql/{schema.graphql, fragments/, generated/}

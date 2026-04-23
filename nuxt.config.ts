@@ -12,6 +12,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['@nuxtjs/i18n', '@nuxtjs/robots', '@nuxt/ui', '@nuxt/eslint'],
   ssr: false,
+  css: ['@/shared/assets/css/main.css'],
   i18n: i18nConfig,
   robots: robotsConfig,
   ui: uiConfig,
