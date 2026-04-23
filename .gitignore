@@ -1,0 +1,35 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.fleet/
+*.swp
+*.swo
+
+# Local env
+.env
+.env.*
+!.env.example
+
+# Frontend (Nuxt / Node) — authoritative list is frontend/.gitignore
+node_modules/
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+dist/
+.eslintcache
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Backend (Maven) — authoritative list is backend/.gitignore
+target/
+*.iml
+.factorypath
+.flattened-pom.xml
+
+# Local scratch (Claude Code worktrees, etc.)
+.dev/
