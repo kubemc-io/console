@@ -61,6 +61,24 @@ backend's GraphQL endpoint; configure overrides via frontend env vars
 Direct commands inside each subdir still work — the Makefile is a
 convenience, not a wrapper.
 
+## Git hooks
+
+Hooks are orchestrated by [Lefthook](https://lefthook.dev) via a single
+`lefthook.yml` at the repo root. `make install` runs `lefthook install`
+once and writes shims to `.git/hooks/`.
+
+Each job is scoped to its side via `root:` and `glob:`, so:
+
+- Frontend-only commits run prettier / eslint / typecheck / fsd.
+- Backend-only commits run the Maven gate
+  (`formatter:validate impsort:check enforcer:enforce` + architecture
+  tests).
+- Commits touching only root files (README, Makefile) skip both gates.
+- `commit-msg` always runs commitlint.
+
+If hooks ever misbehave, `git commit --no-verify` bypasses them for one
+commit; `make hooks-install` re-installs.
+
 ## Architecture
 
 - Frontend architecture + FSD rules: `frontend/.claude/CLAUDE.md`

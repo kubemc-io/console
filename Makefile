@@ -1,4 +1,4 @@
-.PHONY: help install dev dev-frontend dev-backend \
+.PHONY: help install hooks-install dev dev-frontend dev-backend \
         build build-frontend build-backend \
         test test-frontend test-backend \
         lint lint-frontend lint-backend \
@@ -6,7 +6,8 @@
 
 help:
 	@echo "Targets:"
-	@echo "  install         Install pnpm deps and configure backend git hooks"
+	@echo "  install         Install pnpm deps and git hooks"
+	@echo "  hooks-install   (Re)install Lefthook-managed git hooks"
 	@echo "  dev-frontend    Run Nuxt dev server (http://localhost:3000)"
 	@echo "  dev-backend     Run Quarkus dev mode (http://localhost:8080)"
 	@echo "  build           Build both sides"
@@ -16,7 +17,11 @@ help:
 
 install:
 	pnpm install
-	cd backend && ./mvnw -q initialize
+	$(MAKE) hooks-install
+
+hooks-install:
+	git config --unset-all core.hooksPath || true
+	./frontend/node_modules/.bin/lefthook install
 
 dev-frontend:
 	pnpm -C frontend dev

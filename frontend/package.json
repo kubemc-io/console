@@ -25,8 +25,7 @@
     "codegen": "graphql-codegen",
     "codegen:watch": "graphql-codegen --watch",
     "commitlint": "commitlint --edit",
-    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm fsd",
-    "prepare": "lefthook install"
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm fsd"
   },
   "dependencies": {
     "@nuxt/ui": "4.6.1",

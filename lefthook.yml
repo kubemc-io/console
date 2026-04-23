@@ -1,0 +1,31 @@
+pre-commit:
+  parallel: true
+  commands:
+    fe-prettier:
+      root: frontend/
+      glob: '*.{ts,tsx,vue,js,mjs,cjs,json,md,yml,yaml,graphql}'
+      run: pnpm exec prettier --write {staged_files}
+      stage_fixed: true
+    fe-eslint:
+      root: frontend/
+      glob: '*.{ts,tsx,vue,js,mjs,cjs,graphql}'
+      run: pnpm exec eslint --fix {staged_files}
+      stage_fixed: true
+    fe-typecheck:
+      root: frontend/
+      glob: '*.{ts,tsx,vue}'
+      run: pnpm run typecheck
+    fe-fsd:
+      root: frontend/
+      glob: 'app/**/*'
+      run: pnpm run fsd
+    be-gate:
+      root: backend/
+      glob: '*.{java,xml,properties}'
+      run: ./mvnw -q formatter:validate impsort:check enforcer:enforce test -Dtest='*ArchitectureTest'
+
+commit-msg:
+  commands:
+    fe-commitlint:
+      root: frontend/
+      run: pnpm exec commitlint --edit {1}
